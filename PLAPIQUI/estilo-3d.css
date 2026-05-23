@@ -1,0 +1,150 @@
+/* =====================
+   Estilo 3D divertido (archivo CSS separado)
+   Pegar en: estilo-3d.css
+   Link en tus páginas: <link rel="stylesheet" href="estilo-3d.css">
+   ===================== */
+:root{
+  --bg: #0b1020;
+  --bg-soft: #111733;
+  --card: #151b3d;
+  --accent: #7cf5ff;
+  --accent-2: #b084ff;
+  --text: #e8ecff;
+  --muted: #a6b0d9;
+  --success: #5df2a3;
+  --warning: #ffd166;
+  --danger: #ff6b6b;
+  --radius: 16px;
+  --shadow-lg: 0 20px 40px rgba(0,0,0,.35);
+  --glass: rgba(255,255,255,0.06);
+  --gradient: linear-gradient(135deg,var(--accent),var(--accent-2));
+  --speed: 320ms;
+}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0; font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+  color:var(--text); background: radial-gradient(1200px 800px at 10% -10%, rgba(124,245,255,.12), transparent 60%),
+                      radial-gradient(1000px 600px at 120% 10%, rgba(176,132,255,.10), transparent 60%),
+                      var(--bg);
+  overflow-x:hidden;
+  perspective: 1200px; /* habilita 3D a hijos con transform */
+}
+
+/* NAVBAR */
+.navbar{
+  position:sticky; top:0; z-index:50;
+  backdrop-filter: blur(10px);
+  background: linear-gradient(180deg, rgba(11,16,32,.85), rgba(11,16,32,.55));
+  border-bottom: 2px solid rgba(124,245,255,.2);
+  box-shadow: 0 4px 14px rgba(0,0,0,.3);
+}
+.navbar ul {
+  list-style: none;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 18px;
+  margin: 0;
+  padding: 12px 20px;
+}
+.navbar ul li {display: inline-flex;}
+.navbar ul li a {
+  display: inline-block;
+  padding: 10px 18px;
+  border-radius: 999px;
+  text-decoration: none;
+  font-weight: 600;
+  color: var(--text);
+  transition: background var(--speed), transform var(--speed), box-shadow var(--speed);
+}
+.navbar ul li a:hover {
+  background: rgba(124,245,255,.15);
+  transform: translateY(-3px);
+  box-shadow: 0 6px 16px rgba(0,0,0,.35);
+}
+
+/* Contenedores / Cards */
+.container{max-width:1100px; margin:28px auto; padding:0 18px}
+.grid{display:grid; grid-template-columns: repeat(auto-fit, minmax(260px,1fr)); gap:18px}
+.card{
+  background: linear-gradient(180deg, rgba(255,255,255,.04), rgba(255,255,255,.02));
+  border:1px solid rgba(255,255,255,.06);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-lg);
+  padding:18px; transform-style: preserve-3d; transition: transform var(--speed), box-shadow var(--speed), border-color var(--speed);
+}
+.card:hover{ transform: translateY(-6px) rotateX(6deg); border-color: rgba(255,255,255,.14) }
+.card h3{margin:4px 0 8px; font-size:1.15rem}
+.card p{margin:0; color:var(--muted); line-height:1.5}
+
+/* Botones */
+.btn{display:inline-flex; align-items:center; gap:10px; padding:10px 14px; border-radius:12px; border:1px solid rgba(255,255,255,.1);
+     background: var(--gradient); color:#05131a; font-weight:800; text-decoration:none; transition: transform var(--speed), box-shadow var(--speed);}
+.btn:hover{ transform: translateY(-3px) translateZ(10px) rotateX(5deg); box-shadow:0 14px 30px rgba(124,245,255,.2) }
+
+/* Tabla con hover 3D */
+.table-wrap{ background: linear-gradient(180deg, rgba(255,255,255,.04), rgba(255,255,255,.02)); border:1px solid rgba(255,255,255,.06); border-radius: var(--radius); overflow:hidden; box-shadow:var(--shadow-lg); margin-top:20px;}
+table{ width:100%; border-collapse:collapse; font-size:0.95rem; transform-style:preserve-3d; background: rgba(255,255,255,0.03); border-radius:14px;}
+thead th{ text-align:left; padding:12px 14px; background: linear-gradient(135deg, rgba(124,245,255,.25), rgba(176,132,255,.25)); color:var(--muted); position:sticky; top:0; font-weight:700; letter-spacing:.5px;}
+tbody tr{ transition: transform var(--speed), background var(--speed) }
+tbody tr:nth-child(even){ background: rgba(255,255,255,.02)}
+tbody td{ padding:12px 14px; border-top:1px solid rgba(255,255,255,.06); font-size:0.95rem; color:var(--text); }
+tbody tr:hover{ transform: translateZ(10px) scale(1.01); background: rgba(124,245,255,.15); cursor:pointer;}
+
+/* Etiquetas */
+.tag{padding:4px 8px; border-radius:999px; font-size:.8rem; font-weight:700}
+.ok{background: rgba(93,242,163,.15); color:var(--success)}
+.warn{background: rgba(255,209,102,.15); color:var(--warning)}
+.bad{background: rgba(255,107,107,.15); color:var(--danger)}
+
+/* Sección 3D (cubo) */
+.stage{ display:grid; grid-template-columns: 1.4fr 1fr; gap:24px; align-items:center; margin:28px 0 }
+.cube-wrap{ perspective: 1200px; display:flex; justify-content:center; align-items:center; height:300px;}
+.cube{
+  position:relative; width:160px; height:160px; transform-style: preserve-3d; animation: spin 10s linear infinite;
+  filter: drop-shadow(0 30px 40px rgba(0,0,0,.45));
+}
+.cube .face{
+  position:absolute; inset:0; background:var(--gradient); border:1px solid rgba(255,255,255,.5); border-radius:14px;
+  display:flex; align-items:center; justify-content:center; font-weight:900; color:#0a0f21; font-size:1.6rem;
+  box-shadow: inset 0 0 40px rgba(255,255,255,.25);
+}
+.front{ transform: translateZ(80px) }
+.back{ transform: rotateY(180deg) translateZ(80px) }
+.right{ transform: rotateY(90deg) translateZ(80px) }
+.left{ transform: rotateY(-90deg) translateZ(80px) }
+.top{ transform: rotateX(90deg) translateZ(80px) }
+.bottom{ transform: rotateX(-90deg) translateZ(80px) }
+@keyframes spin{
+  0%{ transform: rotateX(0) rotateY(0) }
+  50%{ transform: rotateX(360deg) rotateY(180deg) }
+  100%{ transform: rotateX(720deg) rotateY(360deg) }
+}
+.cube:hover{ animation-play-state: paused; transform: rotateX(24deg) rotateY(24deg) translateZ(10px); transition: transform var(--speed)}
+
+.stage .copy{
+  background: linear-gradient(180deg, rgba(255,255,255,.04), rgba(255,255,255,.02));
+  border:1px solid rgba(255,255,255,.06);
+  border-radius: var(--radius); padding:18px; box-shadow: var(--shadow-lg);
+}
+.stage .copy h2{margin:6px 0 8px}
+.stage .copy p{margin:0; color:var(--muted)}
+
+/* Contacto */
+.contact-container {max-width:700px; margin:40px auto; padding:28px; background: linear-gradient(180deg, rgba(255,255,255,.05), rgba(255,255,255,.02)); border:1px solid rgba(255,255,255,.08); border-radius: var(--radius); box-shadow: var(--shadow-lg); animation: fadeInUp .6s ease;}
+.contact-container p {color: var(--muted); margin-bottom:18px;}
+.contact-container form {display:grid; gap:16px;}
+.contact-container label {font-weight:600; font-size:0.9rem; color:var(--text);}
+.contact-container input, .contact-container textarea {width:100%; padding:12px 14px; border-radius:10px; border:1px solid rgba(255,255,255,.15); background:rgba(255,255,255,.04); color:var(--text); transition:border-color var(--speed), box-shadow var(--speed); resize:none;}
+.contact-container input:focus, .contact-container textarea:focus {outline:none; border-color:var(--accent); box-shadow:0 0 0 3px rgba(124,245,255,.25);}
+.contact-container button {justify-self:start; padding:12px 20px; border-radius:12px; border:none; font-weight:700; cursor:pointer; background:var(--gradient); color:#05131a; transition:transform var(--speed), box-shadow var(--speed);}
+.contact-container button:hover {transform:translateY(-3px); box-shadow:0 10px 22px rgba(0,0,0,.3);}
+
+/* Animación suave */
+@keyframes fadeInUp {from {opacity:0; transform:translateY(20px);} to {opacity:1; transform:translateY(0);}}
+
+footer{ text-align:center; color:var(--muted); padding:34px 12px }
+
+@media (prefers-reduced-motion: reduce){ *{ animation: none !important; transition: none !important } }
+@media (max-width: 860px){ .stage{ grid-template-columns: 1fr; } }
